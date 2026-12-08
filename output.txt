@@ -1,0 +1,52 @@
+
+-- Q1. Placement rate by department (LEFT JOIN, aggregation)
+dept_name | students | placed | placement_pct
+IT | 51 | 20 | 39.2
+MECH | 35 | 13 | 37.1
+ECE | 37 | 13 | 35.1
+CSE | 44 | 14 | 31.8
+EEE | 33 | 9 | 27.3
+
+-- Q2. Highest package holders in each department (CTE, window function)
+dept_name | students_at_top | best_ctc
+CSE | 2 | 14.0
+ECE | 1 | 14.0
+EEE | 2 | 14.0
+IT | 1 | 14.0
+MECH | 1 | 14.0
+
+-- Q3. Hiring funnel per company (conditional aggregation)
+company_name | applied | in_or_past_shortlist | selected | selection_pct
+Company D | 52 | 24 | 9 | 17.3
+Company G | 223 | 87 | 29 | 13.0
+Company H | 39 | 16 | 5 | 12.8
+Company F | 241 | 87 | 19 | 7.9
+Company B | 190 | 65 | 15 | 7.9
+
+-- Q4. Students with 7.5+ CGPA and no offer (NOT EXISTS)
+name | cgpa
+Student 050 | 9.8
+Student 166 | 9.55
+Student 145 | 9.49
+Student 082 | 9.42
+Student 027 | 9.37
+Student 063 | 9.37
+Student 075 | 9.33
+Student 190 | 9.2
+Student 154 | 9.07
+Student 121 | 9.06
+
+-- Q5. Running total of offers by month (CTE, running SUM)
+month | offers | total_offers
+2026-07 | 17 | 17
+2026-08 | 10 | 27
+2026-09 | 16 | 43
+2026-10 | 23 | 66
+2026-11 | 11 | 77
+
+-- Q6. Placement rate by CGPA band (CASE)
+cgpa_band | students | placement_pct
+8.5+ | 51 | 39.2
+7.5-8.49 | 81 | 44.4
+6.5-7.49 | 59 | 20.3
+Below 6.5 | 9 | 11.1
